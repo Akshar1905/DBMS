@@ -1,0 +1,98 @@
+Study and implementation of DCL COMMANDS
+
+-- Step 1: Create Database
+CREATE DATABASE IF NOT EXISTS test;
+
+-- Step 2: Use Database
+USE test;
+
+-- ==================================
+-- Step 3: Create Users
+-- ==================================
+CREATE USER 'Sam'@'localhost' IDENTIFIED BY 'sam1';
+CREATE USER 'john'@'localhost' IDENTIFIED BY 'john1';
+
+-- ==================================
+-- Step 4: Create Table
+-- ==================================
+CREATE TABLE Employee (
+    EmpID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+-- ==================================
+-- Step 5: Insert Data
+-- ==================================
+INSERT INTO Employee VALUES
+(1, 'Amit', 25000.00),
+(2, 'Riya', 30000.00),
+(3, 'Rahul', 28000.00);
+
+-- ==================================
+-- Step 6: Grant Privileges
+-- ==================================
+
+-- Grant SELECT to john
+GRANT SELECT ON test.Employee TO 'john'@'localhost';
+
+-- Grant ALL privileges to Sam
+GRANT ALL PRIVILEGES ON test.Employee TO 'Sam'@'localhost';
+
+-- Apply changes
+FLUSH PRIVILEGES;
+
+-- ==================================
+-- Step 7: Testing as john
+-- ==================================
+-- (Login as john)
+
+USE test;
+
+-- Allowed
+SELECT * FROM Employee;
+
+-- Not Allowed (will give error)
+UPDATE Employee
+SET Salary = 20000
+WHERE EmpID = 2;
+
+-- ==================================
+-- Step 8: Testing as Sam
+-- ==================================
+-- (Login as Sam)
+
+USE test;
+
+-- Allowed
+SELECT * FROM Employee;
+
+UPDATE Employee
+SET Salary = 40000
+WHERE EmpID = 2;
+
+SELECT * FROM Employee;
+
+-- ==================================
+-- Step 9: Revoke Privileges
+-- ==================================
+
+-- Revoke SELECT from john
+REVOKE SELECT ON test.Employee FROM 'john'@'localhost';
+
+-- Revoke UPDATE from Sam
+REVOKE UPDATE ON test.Employee FROM 'Sam'@'localhost';
+
+-- Apply changes
+FLUSH PRIVILEGES;
+
+-- ==================================
+-- Step 10: Final Testing
+-- ==================================
+-- (Login as john)
+SELECT * FROM Employee;   -- Not Allowed
+
+-- (Login as Sam)
+UPDATE Employee
+SET Salary = 50000
+WHERE EmpID = 2;          -- Not Allowed
