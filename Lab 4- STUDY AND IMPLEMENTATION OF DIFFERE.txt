@@ -1,0 +1,69 @@
+STUDY AND IMPLEMENTATION OF DIFFERENT TYPES OF INBUILT & AGGERATE FUNCTIONS
+
+-- Create Database
+CREATE DATABASE func_demo;
+
+-- Use Database
+USE func_demo;
+
+-- Create Table
+CREATE TABLE employee (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    salary INT,
+    dept VARCHAR(50)
+);
+
+-- Insert Data
+INSERT INTO employee (id, name, salary, dept) VALUES
+(1, 'Amit', 30000, 'HR'),
+(2, 'Neha', 40000, 'IT'),
+(3, 'Ravi', 50000, 'HR'),
+(4, 'Simran', 60000, 'IT');
+
+-- ==================================
+-- INBUILT FUNCTIONS
+-- ==================================
+
+-- 1. UPPER() : Converts text to uppercase
+SELECT UPPER(name) AS upper_name FROM employee;
+
+-- 2. LOWER() : Converts text to lowercase
+SELECT LOWER(name) AS lower_name FROM employee;
+
+-- 3. LENGTH() : Finds length of string
+SELECT name, LENGTH(name) AS name_length FROM employee;
+
+-- 4. CONCAT() : Joins strings
+SELECT CONCAT(name, ' works in ', dept) AS details FROM employee;
+
+-- 5. ROUND() : Rounds numeric values
+SELECT salary, ROUND(salary/3, 2) AS rounded_value FROM employee;
+
+-- ==================================
+-- AGGREGATE FUNCTIONS
+-- ==================================
+
+-- 1. COUNT() : Counts number of rows
+SELECT COUNT(*) AS total_employees FROM employee;
+
+-- 2. SUM() : Calculates total salary
+SELECT SUM(salary) AS total_salary FROM employee;
+
+-- 3. AVG() : Calculates average salary
+SELECT AVG(salary) AS avg_salary FROM employee;
+
+-- 4. MAX() : Finds highest salary
+SELECT MAX(salary) AS highest_salary FROM employee;
+
+-- 5. MIN() : Finds lowest salary
+SELECT MIN(salary) AS lowest_salary FROM employee;
+
+-- ==================================
+-- GROUP BY CLAUSE
+-- ==================================
+
+-- Group employees by department with count and average salary
+SELECT dept, COUNT(*) AS total_emp, AVG(salary) AS avg_salary
+FROM employee
+GROUP BY dept;

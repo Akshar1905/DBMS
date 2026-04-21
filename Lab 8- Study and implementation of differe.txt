@@ -1,0 +1,48 @@
+Study and implementation of different types of joins
+
+SHOW DATABASES;
+USE newdatabase1;
+
+-- INNER JOIN
+SELECT S.sname, B.bname, R.day
+FROM sailors S
+INNER JOIN reserves R ON S.sid = R.sid
+INNER JOIN boats B ON B.bid = R.bid;
+
+-- INNER JOIN with condition
+SELECT S.sname
+FROM sailors S
+INNER JOIN reserves R ON S.sid = R.sid
+INNER JOIN boats B ON R.bid = B.bid
+WHERE B.color = 'Red';
+
+-- LEFT JOIN
+SELECT S.sname, B.bname
+FROM sailors S
+LEFT JOIN reserves R ON S.sid = R.sid
+LEFT JOIN boats B ON B.bid = R.bid;
+
+-- RIGHT JOIN
+SELECT B.bname, S.sname
+FROM boats B
+RIGHT JOIN reserves R ON B.bid = R.bid;
+-- RIGHT JOIN continuation
+RIGHT JOIN sailors S ON S.sid = R.sid;
+
+-- LEFT JOIN + GROUP BY
+SELECT S.sname, COUNT(R.bid) AS total_boats_reserved
+FROM sailors S
+LEFT JOIN reserves R ON S.sid = R.sid
+GROUP BY S.sname;
+
+-- RIGHT JOIN with condition (Green boats)
+SELECT B.bname, S.sname
+FROM boats B
+RIGHT JOIN reserves R ON B.bid = R.bid
+RIGHT JOIN sailors S ON S.sid = R.sid
+WHERE B.color = 'Green';
+
+-- CROSS JOIN
+SELECT S.sname, B.bname
+FROM sailors S
+CROSS JOIN boats B;

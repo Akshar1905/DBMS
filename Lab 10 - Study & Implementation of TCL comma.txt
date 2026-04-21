@@ -1,0 +1,62 @@
+Study & Implementation of TCL commands
+
+-- ==================================
+-- TRANSACTION CONTROL (TCL) DEMO
+-- ==================================
+
+-- Create Database
+CREATE DATABASE BankDB;
+
+-- Use Database
+USE BankDB;
+
+-- Create Table
+CREATE TABLE Accounts (
+    Acc_id INT PRIMARY KEY,
+    Acc_holder VARCHAR(50),
+    Balance INT
+);
+
+-- Insert Data
+INSERT INTO Accounts VALUES
+(1, 'Alice', 5000),
+(2, 'Bob', 3000),
+(3, 'Charlie', 7000);
+
+-- ==================================
+-- TRANSACTION 1 (COMMIT)
+-- ==================================
+START TRANSACTION;
+UPDATE Accounts SET Balance = Balance - 1000 WHERE Acc_id = 1;
+COMMIT;
+
+-- Check Result
+SELECT * FROM Accounts;
+
+-- ==================================
+-- TRANSACTION 2 (ROLLBACK)
+-- ==================================
+START TRANSACTION;
+UPDATE Accounts SET Balance = Balance - 500 WHERE Acc_id = 2;
+ROLLBACK;
+
+-- Check Result
+SELECT * FROM Accounts;
+
+-- ==================================
+-- TRANSACTION 3 (SAVEPOINT)
+-- ==================================
+START TRANSACTION;
+
+UPDATE Accounts SET Balance = Balance - 1000 WHERE Acc_id = 3;
+
+SAVEPOINT sp1;
+
+UPDATE Accounts SET Balance = Balance - 2000 WHERE Acc_id = 3;
+
+ROLLBACK TO sp1;
+
+COMMIT;
+
+-- Final Result
+SELECT * FROM Accounts;

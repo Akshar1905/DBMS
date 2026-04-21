@@ -1,0 +1,46 @@
+STUDY AND IMPLEMENTATION OF CONSTRAINTS
+
+-- Create Database
+CREATE DATABASE constraint_demo;
+
+-- Use Database
+USE constraint_demo;
+
+-- Create Department Table
+CREATE TABLE department (
+    dept_id INT PRIMARY KEY,              -- PRIMARY KEY constraint
+    dept_name VARCHAR(50) UNIQUE          -- UNIQUE constraint
+);
+
+-- Create Employee Table
+CREATE TABLE employee (
+    id INT PRIMARY KEY,                  -- PRIMARY KEY
+    name VARCHAR(50) NOT NULL,           -- NOT NULL
+    age INT CHECK (age >= 18),           -- CHECK constraint
+    salary INT DEFAULT 30000,            -- DEFAULT value
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES department(dept_id)  -- FOREIGN KEY
+);
+
+-- ==================================
+-- INSERT DATA
+-- ==================================
+
+-- Insert into Department
+INSERT INTO department (dept_id, dept_name) VALUES
+(1, 'HR'),
+(2, 'IT');
+
+-- Insert into Employee
+INSERT INTO employee (id, name, age, dept_id)
+VALUES (1, 'Amit', 25, 1);
+
+-- ==================================
+-- DISPLAY DATA
+-- ==================================
+
+-- View Department Table
+SELECT * FROM department;
+
+-- View Employee Table
+SELECT * FROM employee;

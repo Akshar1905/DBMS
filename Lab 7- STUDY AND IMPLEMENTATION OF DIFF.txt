@@ -1,0 +1,57 @@
+-- STUDY AND IMPLEMENTATION OF DIFFERENT TYPES OF CLAUSES
+
+-- Create Database
+CREATE DATABASE clause_demo;
+
+-- Use Database
+USE clause_demo;
+
+-- CREATE TABLE
+
+CREATE TABLE emp (
+    id INT,
+    name VARCHAR(20),
+    dept VARCHAR(20),
+    salary INT
+);
+
+-- INSERT DATA
+
+INSERT INTO emp (id, name, dept, salary) VALUES
+(1, 'Amit', 'HR', 40000),
+(2, 'Riya', 'IT', 60000),
+(3, 'John', 'IT', 55000),
+(4, 'Sara', 'HR', 45000);
+
+-- 🔹 SELECT + WHERE
+-- Employees with salary more than 50,000
+SELECT * FROM emp
+WHERE salary > 50000;
+
+-- 🔹 ORDER BY
+-- Sort employees by salary in descending order
+SELECT * FROM emp
+ORDER BY salary DESC;
+
+-- 🔹 GROUP BY
+-- Average salary by department
+SELECT dept, AVG(salary) AS avg_salary
+FROM emp
+GROUP BY dept;
+
+-- 🔹 HAVING
+-- Departments with average salary > 45,000
+SELECT dept, AVG(salary) AS avg_salary
+FROM emp
+GROUP BY dept
+HAVING AVG(salary) > 45000;
+
+-- 🔹 DISTINCT
+-- Show unique departments
+SELECT DISTINCT dept FROM emp;
+
+-- 🔹 LIMIT
+
+-- Show first 2 records
+SELECT * FROM emp
+LIMIT 2;

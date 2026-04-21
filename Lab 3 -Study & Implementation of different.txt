@@ -1,0 +1,53 @@
+Study & Implementation of different types of operators
+
+CREATE DATABASE LibraryDB;
+USE LibraryDB;
+
+CREATE TABLE Books1 (
+    Book_id INT PRIMARY KEY,
+    Book_title VARCHAR(100),
+    Publication_Year INT,
+    Author_name VARCHAR(50)
+);
+
+CREATE TABLE Books2 (
+    Book_id INT PRIMARY KEY,
+    Book_title VARCHAR(100),
+    Publication_Year INT,
+    Author_name VARCHAR(50)
+);
+
+INSERT INTO Books1 VALUES
+(1, 'Pride and Prejudice', 1813, 'Jane Austen'),
+(2, 'One Hundred Years of Solitude', 1967, 'Gabriel Garcia Marquez'),
+(3, 'Norwegian Wood', 1987, 'Haruki Murakami'),
+(4, 'Half of a Yellow Sun', 2006, 'Chimamanda Ngozi Adichie'),
+(5, 'Kafka on the Shore', 2002, 'Haruki Murakami');
+
+INSERT INTO Books2 VALUES
+(4, 'Half of a Yellow Sun', 2006, 'Chimamanda Ngozi Adichie'),
+(5, 'Kafka on the Shore', 2002, 'Haruki Murakami'),
+(6, '1984', 1949, 'George Orwell'),
+(7, 'The House of the Spirits', 1982, 'Isabel Allende'),
+(8, 'Americanah', 2013, 'Chimamanda Ngozi Adichie'),
+(9, 'Harry Potter and the Deathly Hallows', 2007, 'J.K. Rowling');
+
+-- UNION
+SELECT * FROM Books1
+UNION
+SELECT * FROM Books2;
+
+-- UNION ALL
+SELECT * FROM Books1
+UNION ALL
+SELECT * FROM Books2;
+
+-- INTERSECT
+SELECT * FROM Books1
+INTERSECT
+SELECT * FROM Books2;
+
+-- EXCEPT
+SELECT * FROM Books1
+EXCEPT
+SELECT * FROM Books2;

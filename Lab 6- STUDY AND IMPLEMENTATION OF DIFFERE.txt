@@ -1,0 +1,49 @@
+STUDY AND IMPLEMENTATION OF DIFFERENT TYPES OF CONSTRAINTS
+
+
+-- Create Database
+CREATE DATABASE demo_db;
+
+-- Use Database
+USE demo_db;
+
+-- CREATE TABLE
+
+CREATE TABLE emp (
+    id INT,
+    name VARCHAR(20),
+    dept VARCHAR(20),
+    salary INT
+);
+
+-- INSERT DATA
+
+
+INSERT INTO emp (id, name, dept, salary) VALUES
+(1, 'Amit', 'HR', 40000),
+(2, 'Riya', 'IT', 60000),
+(3, 'John', 'IT', 55000),
+(4, 'Sara', 'HR', 45000);
+
+-- VIEW
+
+-- Create View for high salary employees
+CREATE VIEW high_salary AS
+SELECT name, salary
+FROM emp
+WHERE salary > 50000;
+
+-- Display View
+SELECT * FROM high_salary;
+
+-- NESTED QUERY (SUBQUERY)
+
+-- 1. Employees with salary above average
+SELECT name, salary
+FROM emp
+WHERE salary > (SELECT AVG(salary) FROM emp);
+
+-- 2. Employees from same department as 'Amit'
+SELECT name, dept
+FROM emp
+WHERE dept = (SELECT dept FROM emp WHERE name = 'Amit');

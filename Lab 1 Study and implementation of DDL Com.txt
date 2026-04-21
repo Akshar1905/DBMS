@@ -1,0 +1,73 @@
+Study and implementation of DDL Commands.
+1.Create database
+ 
+create database clg;
+use clg; 
+create table s1(
+roll_no int primary key,
+name varchar(20));
+select * from clg.s1;
+
+2.Insert the values
+
+create database clg;
+use clg;
+create table s1(
+use clg;
+create table s1(
+roll_no int primary key,
+name varchar(20));
+select * from clg.s1;
+insert into s1 value(1,'rozan');
+insert into s1 value(2,'shreya');
+insert into s1 value(3,'vedika');
+
+
+3.update the 3rd column
+
+create database clg;
+use clg;
+create table s1(
+roll_no int primary key ,
+name varchar(20));
+select * from clg.s1;
+insert into s1 value(1,rozan');
+insert into s1 value(2,'shreya');
+insert into s1 value(3,'vedika');
+alter table s1 add age int;
+update s1
+set age=18
+where roll_no=1;
+update s1
+set age= 17
+
+4.Rename-
+create database clg;
+use clg;
+create table s1(
+roll_no int primary key ,
+name varchar(20));
+select * from clg.s1;
+insert into s1 value(1,rozan');
+insert into s1 value(2,'shreya');
+insert into s1 value(3,'vedika');
+alter table s1 add age int;
+update s1
+set age=18
+where roll_no=1;
+update s1
+set age= 17
+where roll_no=2;
+update s1
+set age= 19
+where roll_no=3;
+alter table s1 drop column age;
+remane table s1 drop column age;
+rename table s1 to data;
+select* from clg.data;
+
+truncate data;               ///5.Truncate & drop
+drop table data;
+
+
+

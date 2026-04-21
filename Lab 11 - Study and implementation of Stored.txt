@@ -1,0 +1,59 @@
+Study and implementation of Stored Procedures and Functions
+
+
+-- Create Database
+CREATE DATABASE CompanyDB;
+
+-- Use Database
+USE CompanyDB;
+
+-- Create Table
+CREATE TABLE Employee (
+    EmpID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Salary INT
+);
+
+-- Insert Data
+INSERT INTO Employee VALUES
+(1, 'Amit', 20000),
+(2, 'Neha', 30000),
+(3, 'Rahul', 25000);
+
+-- ==================================
+-- STORED PROCEDURE
+-- ==================================
+
+DELIMITER //
+
+CREATE PROCEDURE GetEmployees()
+BEGIN
+    SELECT * FROM Employee;
+END //
+
+DELIMITER ;
+
+-- Call Procedure
+CALL GetEmployees();
+
+-- ==================================
+-- FUNCTION
+-- ==================================
+
+DELIMITER //
+
+CREATE FUNCTION GetBonus(salary INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN salary * 0.10;
+END //
+
+DELIMITER ;
+
+-- ==================================
+-- USING FUNCTION
+-- ==================================
+
+SELECT Name, Salary, GetBonus(Salary) AS Bonus
+FROM Employee;
