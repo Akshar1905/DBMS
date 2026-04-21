@@ -1,0 +1,239 @@
+Q1. Create table library_members and perform operations
+-- Create table
+CREATE TABLE library_members (
+    member_id INT PRIMARY KEY,
+    member_name VARCHAR(100),
+    age INT,
+    join_date DATE
+);
+
+-- Add column
+ALTER TABLE library_members ADD expiry_date DATE;
+
+-- Modify column
+ALTER TABLE library_members MODIFY member_name VARCHAR(150);
+
+-- Rename table
+RENAME TABLE library_members TO members_master;
+
+
+Q2. Create table courses and perform operations
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100),
+    instructor VARCHAR(80),
+    fee DECIMAL(10,2)
+);
+
+ALTER TABLE courses ADD duration_months INT;
+ALTER TABLE courses DROP COLUMN instructor;
+RENAME TABLE courses TO course_catalog;
+
+
+✅ PRACTICAL 3 – DML Commands
+Q1. Perform INSERT, UPDATE, DELETE on account table
+CREATE TABLE account (
+    acc_no INT,
+    holder_name VARCHAR(50),
+    balance DECIMAL(10,2)
+);
+
+INSERT INTO account VALUES (101,'Akshar',5000),(102,'Rahul',0),(103,'Aman',12000);
+
+UPDATE account SET balance = balance + 1000 WHERE acc_no = 101;
+
+DELETE FROM account WHERE balance = 0;
+
+Q2. Perform operations on Students table
+CREATE TABLE Students (
+    StudentID INT,
+    Name VARCHAR(50),
+    Department VARCHAR(50),
+    Marks INT
+);
+
+INSERT INTO Students VALUES
+(1,'Akshar','IT',95),
+(2,'Rahul','CS',85),
+(3,'Aman','IT',75),
+(4,'Riya','Mechanical',65),
+(5,'Neha','CS',90);
+
+UPDATE Students SET Marks = 100 WHERE StudentID = 1;
+
+DELETE FROM Students WHERE Department = 'Computer';
+
+Q3. Display data using SELECT
+SELECT * FROM Students;
+SELECT Name, Department FROM Students;
+SELECT * FROM Students WHERE StudentID = 2;
+SELECT * FROM Students WHERE Department = 'IT';
+SELECT * FROM Students WHERE Marks > 90;
+
+
+✅ PRACTICAL 4 – Operators
+
+Q1. Arithmetic Operators
+SELECT acc_no, holder_name, balance, balance*1.05 AS interest FROM account;
+SELECT StudentID, Name, Marks, Marks+10 FROM Students;
+
+Q2. Comparison Operators
+SELECT * FROM Students WHERE Marks >= 80;
+SELECT * FROM account WHERE balance != 0;
+
+Q3. Logical Operators
+SELECT * FROM account WHERE balance > 10000 AND holder_name LIKE 'A%';
+SELECT * FROM Students WHERE NOT Department='Mechanical';
+
+Q4. Special Operators
+SELECT * FROM Students WHERE Name LIKE 'A%';
+SELECT * FROM account WHERE holder_name IN ('Rohan','Meera','Ajay');
+
+Q5. Set Operators
+SELECT Department FROM Students
+UNION
+SELECT Author FROM Books;
+
+
+✅ PRACTICAL 5 – Functions
+
+Q1. Aggregate Functions
+SELECT COUNT(*) FROM Students;
+SELECT MAX(Marks), MIN(Marks), AVG(Marks) FROM Students;
+
+Q2. Character Functions
+SELECT UPPER(Name) FROM Students;
+SELECT LENGTH(holder_name) FROM account;
+
+Q3. Conversion & Date Functions
+SELECT TO_DATE('2025-01-15','YYYY-MM-DD');
+SELECT NOW();
+
+
+✅ PRACTICAL 6 – Constraints
+
+Q1. Apply constraints on Students
+CREATE TABLE Students2 (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Department VARCHAR(50) CHECK (Department IN ('CS','IT','ECE')),
+    Marks INT CHECK (Marks BETWEEN 0 AND 100)
+);
+
+Q2. Apply constraints on Books
+CREATE TABLE Books2 (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100) UNIQUE NOT NULL,
+    Price DECIMAL(10,2) CHECK (Price > 50)
+);
+
+Q3. Foreign Key
+CREATE TABLE DepartmentInfo (
+    Department VARCHAR(50) PRIMARY KEY,
+    HOD VARCHAR(50)
+);
+
+ALTER TABLE Students2 ADD FOREIGN KEY (Department) REFERENCES DepartmentInfo(Department);
+
+
+✅ PRACTICAL 7 – Views & Nested Queries
+
+Q1. Nested Query
+SELECT sname FROM Sailors
+WHERE sid IN (SELECT sid FROM Reserves WHERE bid = 101);
+
+Q2. Create View
+CREATE VIEW SailorView AS
+SELECT sid, sname, rating FROM Sailors WHERE rating > 7;
+
+
+✅ PRACTICAL 8 – GROUP BY, HAVING, ORDER BY
+Q1. GROUP BY
+SELECT holder_name, SUM(balance) FROM account GROUP BY holder_name;
+
+Q2. HAVING
+SELECT Department, AVG(Marks)
+FROM Students
+GROUP BY Department
+HAVING AVG(Marks) > 70;
+
+Q3. ORDER BY
+SELECT * FROM Students ORDER BY Department ASC, Marks DESC;
+
+Q4. INDEX
+CREATE INDEX idx_name ON account(holder_name);
+
+
+✅ PRACTICAL 9 – Joins
+
+Q1. INNER JOIN
+SELECT s.sname, b.bname, r.day
+FROM Sailors s
+INNER JOIN Reserves r ON s.sid = r.sid
+INNER JOIN Boats b ON r.bid = b.bid;
+
+Q2. LEFT JOIN
+SELECT s.sname, b.bname
+FROM Sailors s
+LEFT JOIN Reserves r ON s.sid = r.sid
+LEFT JOIN Boats b ON r.bid = b.bid;
+
+Q3. CROSS JOIN
+SELECT s.sname, b.bname
+FROM Sailors s
+CROSS JOIN Boats b;
+
+
+✅ PRACTICAL 10 – DCL
+CREATE USER 'user1'@'localhost' IDENTIFIED BY 'pass1';
+CREATE USER 'user2'@'localhost' IDENTIFIED BY 'pass2';
+
+GRANT SELECT ON Employee TO 'user1'@'localhost';
+GRANT ALL ON Employee TO 'user2'@'localhost';
+
+REVOKE SELECT ON Employee FROM 'user1'@'localhost';
+REVOKE UPDATE ON Employee FROM 'user2'@'localhost';
+
+
+✅ PRACTICAL 11 – TCL
+START TRANSACTION;
+INSERT INTO Employees VALUES (1,'A',1000),(2,'B',2000),(3,'C',3000);
+ROLLBACK;
+
+INSERT INTO Employees VALUES (1,'A',1000),(2,'B',2000),(3,'C',3000);
+COMMIT;
+
+START TRANSACTION;
+UPDATE Employees SET Salary=5000 WHERE EmpID=1;
+SAVEPOINT sp1;
+DELETE FROM Employees WHERE EmpID=2;
+ROLLBACK TO sp1;
+COMMIT;
+
+
+✅ PRACTICAL 12 – Procedure & Function
+-- Procedure
+DELIMITER //
+CREATE PROCEDURE show_customers()
+BEGIN
+    SELECT customer_name FROM customers;
+END //
+DELIMITER ;
+
+CALL show_customers();
+
+-- Function
+DELIMITER //
+CREATE FUNCTION check_amount(amount INT)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF amount > 100000 THEN
+        RETURN 'Buy';
+    ELSE
+        RETURN 'Do Not Buy';
+    END IF;
+END //
+DELIMITER ;
+
+SELECT check_amount(120000);
